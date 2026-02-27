@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OctaClaw Landing Page
+
+A cinematic, dark-mode enterprise SaaS landing page built with Next.js 14, TypeScript, and Tailwind CSS.
+
+## Features
+
+- 🎨 Dark mode with teal (#00FFD8) and red (#FF2D2D) accents
+- 🔒 Supabase waitlist integration
+- ⚡ Optimized for Lighthouse 95+ score
+- 📱 Fully responsive design
+- 🎭 Frosted glass UI with noise texture overlay
+- 🚀 Minimal JavaScript, maximum performance
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Set Up Supabase
+
+Create a Supabase project and add a `waitlist` table:
+
+```sql
+CREATE TABLE waitlist (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email VARCHAR(255) NOT NULL UNIQUE,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+CREATE INDEX idx_waitlist_email ON waitlist(email);
+CREATE INDEX idx_waitlist_created_at ON waitlist(created_at DESC);
+```
+
+### 3. Configure Environment Variables
+
+Copy `.env.local.example` to `.env.local` and add your Supabase credentials:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Edit `.env.local`:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+
+### 4. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+The easiest way to deploy is using [Vercel](https://vercel.com):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push your code to GitHub
+2. Import the repository in Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy!
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+octaclaw-landing/
+├── app/
+│   ├── api/waitlist/route.ts    # Waitlist API endpoint
+│   ├── layout.tsx                # Root layout with fonts
+│   ├── page.tsx                  # Main landing page
+│   └── globals.css               # Global styles
+├── components/
+│   ├── Navbar.tsx                # Fixed navigation
+│   ├── HeroSection.tsx           # Hero with headline
+│   ├── EmailForm.tsx             # Email capture form
+│   ├── TrustBar.tsx              # Trust badges
+│   ├── FeatureCards.tsx          # Feature grid
+│   ├── TechCredibilityBlock.tsx  # Terminal section
+│   ├── FinalCTA.tsx              # Final CTA
+│   ├── Footer.tsx                # Footer
+│   └── OctopusIcon.tsx           # Logo SVG
+├── lib/
+│   ├── supabase.ts               # Supabase client
+│   └── validation.ts             # Email validation
+└── types/
+    ├── waitlist.ts               # Waitlist types
+    └── api.ts                    # API response types
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Database**: Supabase (PostgreSQL)
+- **Fonts**: Space Grotesk, JetBrains Mono
+- **Icons**: Material Symbols
+- **Deployment**: Vercel
+
+## Performance
+
+Target metrics:
+- Lighthouse Performance: 95+
+- First Contentful Paint: < 1.0s
+- Largest Contentful Paint: < 2.0s
+- Cumulative Layout Shift: < 0.1
+
+## License
+
+© 2024 OCTACLAW INDUSTRIES. ALL RIGHTS RESERVED.
