@@ -86,7 +86,7 @@ export function EmailForm({
   return (
     <form 
       onSubmit={handleSubmit} 
-      className={`flex flex-col md:flex-row items-center justify-center gap-0 ${compact ? 'max-w-md' : 'max-w-lg'} mx-auto ${className}`}
+      className={`flex flex-col md:flex-row items-stretch justify-center gap-3 ${compact ? 'max-w-md' : 'max-w-xl'} mx-auto ${className}`}
     >
       <input
         type="email"
@@ -94,17 +94,26 @@ export function EmailForm({
         onChange={(e) => setEmail(e.target.value)}
         placeholder={placeholder}
         disabled={isLoading}
-        className={`w-full ${compact ? 'h-12' : 'h-14'} bg-white/5 border border-white/10 px-6 font-mono text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-all text-white placeholder:text-slate-600 rounded-l-lg md:rounded-r-none`}
+        className={`flex-1 ${compact ? 'h-12' : 'h-14'} bg-white/5 backdrop-blur-sm border border-white/10 px-6 font-mono text-sm focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all text-white placeholder:text-slate-500 rounded-lg outline-none`}
       />
       <button
         type="submit"
         disabled={isLoading}
-        className={`w-full md:w-auto px-8 ${compact ? 'h-12' : 'h-14'} bg-primary text-black font-bold uppercase tracking-widest text-sm hover:brightness-110 transition-all whitespace-nowrap disabled:opacity-50 teal-glow rounded-r-lg md:rounded-l-none relative overflow-hidden group`}
+        className={`md:w-auto px-8 ${compact ? 'h-12' : 'h-14'} bg-primary text-black font-bold text-sm hover:shadow-[0_0_30px_rgba(0,255,216,0.4)] transition-all duration-300 disabled:opacity-50 rounded-lg relative overflow-hidden group`}
       >
-        <span className="relative z-10">
-          {isLoading ? "..." : buttonText}
+        <span className="relative z-10 flex items-center justify-center gap-2">
+          {isLoading ? (
+            <span className="inline-block w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin"></span>
+          ) : (
+            <>
+              {buttonText}
+              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </>
+          )}
         </span>
-        <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent-red opacity-0 group-hover:opacity-20 transition-opacity"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-white to-primary opacity-0 group-hover:opacity-20 transition-opacity"></div>
       </button>
       {error && (
         <p className="text-accent-red text-sm mt-2 w-full text-center animate-shake">
